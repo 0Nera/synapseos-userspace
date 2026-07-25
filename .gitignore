@@ -2,3 +2,4 @@
 /apps/obj-x86_64
 *.a
 *.o
+apps/doom/PureDOOM.h
