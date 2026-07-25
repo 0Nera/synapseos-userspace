@@ -1,0 +1,4 @@
+/apps/apps-bin
+/apps/obj-x86_64
+*.a
+*.o
