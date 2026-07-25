@@ -14,16 +14,19 @@ make -C apps
 tree apps/apps-bin/
 ```
 
-> apps/apps-bin/
-> ├── addr2line
-> ├── doom
-> ├── hello
-> ├── init
-> ├── shell
-> ├── synfetch
-> └── tests
-> 
-> 1 directory, 7 files
+```text
+apps/apps-bin/
+├── addr2line
+├── doom
+├── hello
+├── init
+├── shell
+├── synfetch
+└── tests
+
+1 directory, 7 files
+```
+
 
 ## Копирование ПО в образ
 
