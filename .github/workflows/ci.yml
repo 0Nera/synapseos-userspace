@@ -1,0 +1,46 @@
+name: C/C++ CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 curl make gcc mtools
+
+      - name: Build userspace
+        run: make -C apps
+
+      - name: Run distcheck
+        run: make distcheck
+
+      - name: Copy binaries to HDD image
+        run: |
+          curl -fSL --progress-bar \
+            -o x86_64.hdd \
+            https://synapseos.ru/static/community/last/x86_64.hdd
+          mcopy -o -i x86_64.hdd@@1M -s apps/apps-bin/* ::/apps/
+
+      - name: Update settings in HDD image
+        run: |
+          if [ -f settings.ini ]; then
+            mcopy -o -i x86_64.hdd@@1M -s settings.ini ::/
+          else
+            echo "WARNING: settings.ini not found, skipping settings update"
+          fi
+
+      - name: Boot test
+        timeout-minutes: 1
+        run: |
+          chmod +x run.sh
+          ./run.sh
