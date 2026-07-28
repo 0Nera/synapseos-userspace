@@ -2,7 +2,6 @@
 /apps/obj-x86_64
 *.a
 *.o
-apps/doom/PureDOOM.h
 *.hdd
-apps/apps/doom/PureDOOM.h
-apps/apps/doom/.dir_stamp
+apps/doom/PureDOOM.h
+apps/doom/.dir_stamp

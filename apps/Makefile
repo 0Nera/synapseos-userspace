@@ -97,18 +97,18 @@ all: synlibc.a apps-deps $(APPS_DIRS)
 
 .NOTPARALLEL: apps-deps
 
-apps-deps: | apps/doom/.dir_stamp
-	@if [ ! -f "apps/doom/PureDOOM.h" ]; then \
+apps-deps: | doom/.dir_stamp
+	@if [ ! -f "doom/PureDOOM.h" ]; then \
 		echo "Downloading PureDOOM.h..."; \
-		curl -o apps/doom/PureDOOM.h \
+		curl -o doom/PureDOOM.h \
 			https://raw.githubusercontent.com/0Nera/PureDOOM/refs/heads/master/PureDOOM.h || \
-			{ rm -f apps/doom/PureDOOM.h; echo "ERROR: Download failed"; exit 1; }; \
+			{ rm -f doom/PureDOOM.h; echo "ERROR: Download failed"; exit 1; }; \
 	else \
 		echo "PureDOOM.h already exists, skipping download."; \
 	fi
 
-apps/doom/.dir_stamp:
-	@mkdir -p apps/doom
+doom/.dir_stamp:
+	@mkdir -p doom
 	@touch $@
 
 synlibc.a: $(SYNLIBC_OBJ)
