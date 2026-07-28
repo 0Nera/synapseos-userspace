@@ -8,8 +8,10 @@ void parse_setup() {
         return;
     }
     
-    char *domain = ini_get(ini, "System", "Domain");
-    char *hostname = ini_get(ini, "System", "Hostname");
+    const char *domain = ini_get(ini, "System", "Domain");
+    const char *hostname = ini_get(ini, "System", "Hostname");
+    int telemetry = ini_get_int(ini, "Telemetry", "Telemetry", 0);
+
     if (domain) {
         syn_printf("[sus] Domain: %s\n", domain);
     } else {
@@ -20,6 +22,11 @@ void parse_setup() {
         syn_printf("[sus] Hostname: %s\n", hostname);
     } else {
         syn_printf("[sus] Hostname not found in settings.ini\n");
+    }
+
+    if (telemetry == 1) {
+        syn_printf("[sus] Telemetry: enabled\n");
+        syn_run_app("/root/apps/tel");
     }
 
     ini_free(ini);
@@ -44,7 +51,7 @@ int main(int argc, char **argv) {
     sysinfo(&info);
 
     syn_printf("[sus] total: %ukb used: %ukb\n", info.totalram / 1024, info.freeram / 1024);
-    syn_run_app("/root/apps/shell");
+    //syn_run_app("/root/apps/shell");
     for (;;) {
         syn_yield();
     }
