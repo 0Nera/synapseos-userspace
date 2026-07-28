@@ -3,3 +3,4 @@
 *.a
 *.o
 apps/doom/PureDOOM.h
+*.hdd

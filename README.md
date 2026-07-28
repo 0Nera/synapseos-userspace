@@ -16,12 +16,12 @@ tree apps/apps-bin/
 
 ```text
 apps/apps-bin/
-├── addr2line
 ├── doom
 ├── hello
 ├── init
 ├── shell
 ├── synfetch
+├── tel
 └── tests
 
 1 directory, 7 files
@@ -32,4 +32,10 @@ apps/apps-bin/
 
 ```bash
 mcopy -o -i x86_64.hdd@@1M -s apps/apps-bin/* ::/apps/
+```
+
+## Обновление настроек
+
+```bash
+mcopy -o -i x86_64.hdd@@1M -s settings.ini ::/
 ```
