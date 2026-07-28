@@ -100,7 +100,7 @@ all: synlibc.a apps-deps $(APPS_DIRS)
 apps-deps: | apps/doom/.dir_stamp
 	@if [ ! -f "apps/doom/PureDOOM.h" ]; then \
 		echo "Downloading PureDOOM.h..."; \
-		curl -fsSL -o apps/doom/PureDOOM.h \
+		curl -o apps/doom/PureDOOM.h \
 			https://raw.githubusercontent.com/0Nera/PureDOOM/refs/heads/master/PureDOOM.h || \
 			{ rm -f apps/doom/PureDOOM.h; echo "ERROR: Download failed"; exit 1; }; \
 	else \

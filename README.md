@@ -1,5 +1,7 @@
 # Userspace
 
+[![C/C++ CI](https://github.com/0Nera/synapseos-userspace/actions/workflows/ci.yml/badge.svg)](https://github.com/0Nera/synapseos-userspace/actions/workflows/ci.yml)
+
 Пространство пользователя Синапс ОС и примеры программ.
 
 ## Build
