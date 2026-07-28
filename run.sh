@@ -3,7 +3,7 @@
 TIMEOUT=15
 SUCCESS_MARKER="[init] fin"
 HDD_FILE="x86_64.hdd"
-DOWNLOAD_URL="https://synapseos.ru/static/community/last/x86_64.hdd"
+DOWNLOAD_URL="https://synapseos.ru/static/community/last/x86_64.hdd.gz"
 QEMU_CMD=(qemu-system-x86_64 -smp 4 -m 1g -hda "$HDD_FILE" -serial stdio)
 
 # Download HDD image if not present
@@ -13,6 +13,7 @@ if [ ! -f "$HDD_FILE" ]; then
         echo "ERROR: Failed to download $HDD_FILE from $DOWNLOAD_URL"
         exit 1
     fi
+    gzip -d x86_64.hdd.gz
     echo "Download complete."
 fi
 

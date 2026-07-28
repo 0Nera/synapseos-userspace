@@ -4,6 +4,12 @@
 
 ## Build
 
+Установка зависимостей:
+```bash
+sudo apt update
+sudo apt install -y qemu-system-x86 curl make nasm gcc mtools
+```
+
 Сборка осуществляется при помощи:
 ```bash
 make -C apps
