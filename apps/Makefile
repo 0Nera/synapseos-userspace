@@ -92,7 +92,24 @@ SYNLIBC_OBJ += $(patsubst $(SYNLIBC_DIR)/%.asm,obj-$(ARCH)/synlibc/%.asm.o,$(SYN
 APPS_DIRS := $(shell find . -mindepth 1 -maxdepth 1 -type d -not -name 'obj-*' -not -name 'apps-bin' -not -name 'include' 2>/dev/null | LC_ALL=C sort | sed 's|^\./||')
 
 .PHONY: all
-all: synlibc.a $(APPS_DIRS)
+all: synlibc.a apps-deps $(APPS_DIRS)
+
+
+.NOTPARALLEL: apps-deps
+
+apps-deps: | apps/doom/.dir_stamp
+	@if [ ! -f "apps/doom/PureDOOM.h" ]; then \
+		echo "Downloading PureDOOM.h..."; \
+		curl -fsSL -o apps/doom/PureDOOM.h \
+			https://raw.githubusercontent.com/0Nera/PureDOOM/refs/heads/master/PureDOOM.h || \
+			{ rm -f apps/doom/PureDOOM.h; echo "ERROR: Download failed"; exit 1; }; \
+	else \
+		echo "PureDOOM.h already exists, skipping download."; \
+	fi
+
+apps/doom/.dir_stamp:
+	@mkdir -p apps/doom
+	@touch $@
 
 synlibc.a: $(SYNLIBC_OBJ)
 	@mkdir -p $(dir $@)
