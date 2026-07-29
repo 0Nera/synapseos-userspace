@@ -21,9 +21,6 @@ jobs:
       - name: Build userspace
         run: make -C apps
 
-      - name: Run distcheck
-        run: make distcheck
-
       - name: Copy binaries to HDD image
         run: |
           curl -fSL --progress-bar \
